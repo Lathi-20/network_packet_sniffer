@@ -39,7 +39,7 @@ Python | Flask | Scapy | HTML | CSS | JavaScript | Chart.js | Npcap
 
 ```bash
 git clone https://github.com/Lathi-20/network_packet_sniffer.git
-cd network-packet-sniffer
+cd network_packet_sniffer
 pip install -r requirements.txt
 python app.py
 ```
