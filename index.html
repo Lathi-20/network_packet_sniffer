@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetWatch | Network Traffic Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">◈</span>
+            <h2>Net<span>Watch</span></h2>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a class="nav-link active" href="#dashboard">▦ Dashboard</a>
+            <a class="nav-link" href="#packets">◉ Live Packets</a>
+            <a class="nav-link" href="#traffic">⌁ Traffic Analysis</a>
+            <a class="nav-link" href="#protocols">◈ Protocols</a>
+            <a class="nav-link" href="#reports">▤ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System Ready
+                <small>NetWatch v1.0</small>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Network Dashboard</h1>
+                <p>Monitor and analyze your network traffic</p>
+            </div>
+            <div class="top-right">
+                <span class="live-indicator">
+                    <span class="status-dot"></span> LOCAL MONITOR
+                </span>
+                <div class="avatar">NW</div>
+            </div>
+        </header>
+
+        <!-- Capture Controls -->
+        <section class="welcome">
+            <div>
+                <h2>Network Overview</h2>
+                <p>Real-time network activity monitoring</p>
+            </div>
+            <div class="controls">
+                <button class="start-btn" id="startBtn">▶ Start Capture</button>
+                <button class="stop-btn" id="stopBtn" disabled>■ Stop Capture</button>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Packets</span>
+                    <span class="stat-icon purple">◈</span>
+                </div>
+                <h2 id="totalPackets">12,480</h2>
+                <small>Captured packets</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>TCP Packets</span>
+                    <span class="stat-icon blue">⇄</span>
+                </div>
+                <h2 id="tcpPackets">7,240</h2>
+                <small>Transmission Control Protocol</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>UDP Packets</span>
+                    <span class="stat-icon green">⇅</span>
+                </div>
+                <h2 id="udpPackets">3,840</h2>
+                <small>User Datagram Protocol</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>ICMP Packets</span>
+                    <span class="stat-icon orange">⌁</span>
+                </div>
+                <h2 id="icmpPackets">1,400</h2>
+                <small>Network control messages</small>
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+        <section class="charts-grid" id="traffic">
+
+            <div class="panel traffic-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Network Traffic</h3>
+                        <p>Packet activity over time</p>
+                    </div>
+                    <span class="chart-tag">LIVE DATA</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel protocol-panel" id="protocols">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Protocol Distribution</h3>
+                        <p>Traffic breakdown</p>
+                    </div>
+                </div>
+                <div class="donut-container">
+                    <canvas id="protocolChart"></canvas>
+                </div>
+                <div class="legend">
+                    <span><i class="dot tcp"></i> TCP</span>
+                    <span><i class="dot udp"></i> UDP</span>
+                    <span><i class="dot icmp"></i> ICMP</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Packet Table -->
+        <section class="panel packet-panel" id="packets">
+            <div class="panel-heading packet-heading">
+                <div>
+                    <h3>Recent Packets</h3>
+                    <p>Network packet inspection</p>
+                </div>
+                
+<div class="filters">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search IP address..."
+    >
+
+    <select id="protocolFilter">
+        <option value="ALL">All Protocols</option>
+        <option value="TCP">TCP</option>
+        <option value="UDP">UDP</option>
+        <option value="ICMP">ICMP</option>
+        <option value="ARP">ARP</option>
+        <option value="OTHER">OTHER</option>
+    </select>
+
+    <input
+        type="text"
+        id="portFilter"
+        placeholder="Port number..."
+    >
+</div>
+
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+    <th>ID</th>
+    <th>Source IP</th>
+    <th>Destination IP</th>
+    <th>Source Port</th>
+    <th>Destination Port</th>
+    <th>Protocol</th>
+    <th>Size</th>
+    <th>Status</th>
+</tr>
+                    </thead>
+                    <tbody id="packetTable"></tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="packetCount">Showing 6 packets</span>
+                <span>NetWatch Packet Monitor</span>
+            </div>
+        </section>
+
+        <footer id="reports">
+            NetWatch © 2026 | Network Traffic Analyzer
+            <span>Educational Security Research Project</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
