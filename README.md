@@ -30,7 +30,7 @@ Python | Flask | Scapy | HTML | CSS | JavaScript | Chart.js | Npcap
 ![Dashboard](screenshots/dashboard.png)
 
 ### Live Packet Viewing
-![Live Packets](screenshots/packet-live-viewing.png)
+![Live Packets](screenshots/live-packet-viewing.png)
 
 ### Packet Filtering
 ![Packet Filtering](screenshots/packet-filtering.png)
